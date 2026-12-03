@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Duel — Crack the word before LEX does</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="title-block">
+      <h1>WORD DUEL</h1>
+      <p class="tagline">Crack the 5-letter word before LEX does.</p>
+    </div>
+    <div class="scoreboard" aria-label="Match score">
+      <div class="score you"><span class="score-label">YOU</span><span class="score-value" id="score-you">0</span></div>
+      <div class="score-divider">–</div>
+      <div class="score lex"><span class="score-label">LEX</span><span class="score-value" id="score-lex">0</span></div>
+    </div>
+    <div class="round-label" id="round-label">Round 1 of 5</div>
+  </header>
+
+  <main id="boards">
+    <section class="board" id="board-you" aria-label="Your board">
+      <h2>YOU</h2>
+      <div class="grid" id="grid-you"></div>
+      <p class="board-note" id="note-you">Your guesses — green is right, amber is close.</p>
+    </section>
+
+    <div id="versus" aria-hidden="true">
+      <div class="vs-badge">VS</div>
+      <div class="turn-indicator" id="turn-indicator">Your turn</div>
+      <div class="rival-note" id="rival-note">LEX watches your board.</div>
+    </div>
+
+    <section class="board" id="board-lex" aria-label="LEX board">
+      <h2>LEX <span class="rival-tag">RIVAL</span></h2>
+      <div class="grid" id="grid-lex"></div>
+      <p class="board-note" id="note-lex">LEX narrows it down with every clue.</p>
+    </section>
+  </main>
+
+  <p id="message" role="status" aria-live="polite">Welcome to Word Duel.</p>
+
+  <div id="keyboard" aria-label="On-screen keyboard"></div>
+
+  <div class="overlay" id="overlay-title">
+    <div class="panel">
+      <h2>WORD DUEL</h2>
+      <p class="panel-tagline">One hidden word. Two players. One race to crack it.</p>
+      <ol class="howto">
+        <li><strong>You and LEX guess the same hidden 5-letter word</strong>, taking turns. You go first.</li>
+        <li><strong>Every guess is scored:</strong> <span class="swatch hit">green</span> right letter, right spot; <span class="swatch present">amber</span> right letter, wrong spot; <span class="swatch miss">grey</span> not in the word.</li>
+        <li><strong>The twist: every clue teaches your rival too.</strong> LEX reads your board, you read its board — whoever cracks the word first wins the round.</li>
+        <li>Five rounds. A round win is worth 100 points, plus 25 for each guess you had left. A draw is 10 each.</li>
+      </ol>
+      <p class="controls-line">Controls: type on your keyboard, or tap the keys below. Enter submits, Backspace deletes. Guesses must be words in the game's word book.</p>
+      <button id="btn-start" class="big-button" type="button">Start the duel</button>
+      <p class="fine-print">A small, complete, original word game. No network, no account, no ads — just you against LEX.</p>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="overlay-round">
+    <div class="panel">
+      <h2 id="round-title">Round over</h2>
+      <p id="round-text" class="panel-tagline"></p>
+      <p id="round-points" class="points-line"></p>
+      <button id="btn-next-round" class="big-button" type="button">Next round</button>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="overlay-match">
+    <div class="panel">
+      <h2 id="match-title">Match over</h2>
+      <p id="match-text" class="panel-tagline"></p>
+      <p id="match-score" class="points-line"></p>
+      <p id="match-best" class="best-line"></p>
+      <button id="btn-play-again" class="big-button" type="button">Play again</button>
+    </div>
+  </div>
+
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
